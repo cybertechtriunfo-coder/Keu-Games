@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Search, Gamepad2, Star, Settings, LogIn, Plus, X, ExternalLink, Play, Monitor, Menu, LogOut } from "lucide-react";
+import { Search, Gamepad2, Star, Settings, LogIn, Plus, X, ExternalLink, Play, Monitor, LogOut } from "lucide-react";
 
 type Game = {
   id: string; title: string; platform: string; category: string; description: string;
