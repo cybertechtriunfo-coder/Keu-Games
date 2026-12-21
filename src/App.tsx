@@ -5,7 +5,7 @@ type Game = {
   id: string; title: string; platform: string; category: string; description: string;
   cover_url: string; game_url: string; featured: number;
 };
-const platforms = ["Todos", "PlayStation", "PS2", "PS3", "PS4", "PS5", "PSP", "PS Vita", "Xbox", "Xbox 360", "Xbox One", "Xbox Series X|S", "Nintendo", "NES", "Super Nintendo", "Nintendo 64", "GameCube", "Wii", "Wii U", "Switch", "Game Boy", "Game Boy Advance", "Nintendo DS", "Nintendo 3DS", "Mega Drive", "Master System", "Saturn", "Dreamcast", "Sega CD", "Atari", "Arcade", "PC", "Android", "iOS"];
+const platforms = ["Todos", "PlayStation", "PS2", "PS3", "PS4", "PS5", "PSP", "PS Vita", "Xbox", "Xbox 360", "Xbox One", "Xbox Series X|S", "Nintendo", "NES", "Super Nintendo", "Nintendo 64", "GameCube", "Wii", "Wii U", "Switch", "Game Boy", "Game Boy Advance", "Nintendo DS", "Nintendo 3DS", "Mega Drive", "Master System", "Saturn", "Dreamcast", "Sega CD", "Atari", "Arcade", "PC", "Web", "Android", "iOS"];
 const API = import.meta.env.VITE_API_URL || "";
 
 export default function App() {
