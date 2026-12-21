@@ -1,0 +1,16 @@
+{
+  "source": "PlayTab legacy catalog",
+  "checked_at": "2026-12-21",
+  "note": "Prepared import candidates only. Not inserted into the live D1 database.",
+  "games": [
+    {
+      "title": "GTA Liberty City Online",
+      "platform": "PC",
+      "category": "Ação / Mundo aberto",
+      "description": "Jogo de mundo aberto em navegador, hospedado pelo criador em Liberty City Online.",
+      "cover_url": "https://legacy.playtab.fun/cover.php?id=1205&v=319de146&w=1280",
+      "game_url": "https://play.libertycityonline.co.uk/",
+      "featured": false
+    }
+  ]
+}
