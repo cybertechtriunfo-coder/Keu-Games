@@ -6,7 +6,7 @@ type Game = {
   cover_url: string; game_url: string; featured: number;
 };
 const platforms = ["Todos", "PlayStation", "PS2", "PS3", "PS4", "PS5", "PSP", "PS Vita", "Xbox", "Xbox 360", "Xbox One", "Xbox Series X|S", "Nintendo", "NES", "Super Nintendo", "Nintendo 64", "GameCube", "Wii", "Wii U", "Switch", "Game Boy", "Game Boy Advance", "Nintendo DS", "Nintendo 3DS", "Mega Drive", "Master System", "Saturn", "Dreamcast", "Sega CD", "Atari", "Arcade", "PC", "Web", "Android", "iOS"];
-const API = import.meta.env.VITE_API_URL || "";
+const API = import.meta.env.VITE_API_URL || "https://keu-games.cybertech-triunfo.workers.dev";
 
 export default function App() {
   const [games, setGames] = useState<Game[]>([]);
@@ -27,8 +27,22 @@ export default function App() {
   async function loadGames() {
     try {
       const response = await fetch(`${API}/api/games`);
-      if (response.ok) { const data = await response.json(); setGames(data.games || []); }
-    } catch { /* API ainda não configurada: a interface continua utilizável. */ }
+      if (response.ok) {
+        const data = await response.json();
+        if (Array.isArray(data.games) && data.games.length > 0) {
+          setGames(data.games);
+          return;
+        }
+      }
+    } catch { /* Usa o catálogo público enquanto a API não estiver disponível. */ }
+    try {
+      const catalogResponse = await fetch("/catalog/keugames-seed.json");
+      if (!catalogResponse.ok) throw new Error("Catálogo inicial indisponível.");
+      const catalog = await catalogResponse.json() as { games: Omit<Game, "id" | "featured">[] };
+      setGames((catalog.games || []).map((game, index) => ({
+        ...game, id: `seed-${index + 1}`, featured: index === 0 ? 1 : 0
+      })));
+    } catch { setGames([]); }
   }
   useEffect(() => { loadGames(); }, []);
 
