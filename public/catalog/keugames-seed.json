@@ -1,5 +1,5 @@
 {
-  "source_note": "Catálogo inicial curado a partir dos diretórios Ported2Browser e PlayTab. Os links abrem as páginas de origem, onde cada provedor informa como iniciar o jogo. Capas são links externos de referência.",
+  "source_note": "Catálogo inicial do KeuGames. Jogos clássicos gratuitos/open-source com links diretos para os players oficiais. A importação ignora títulos/plataformas já cadastrados.",
   "games": [
     {
       "title": "Canis Canem Edit",
@@ -48,6 +48,22 @@
       "description": "Jogo de minijogos para dois jogadores listado no PlayTab Big Picture.",
       "cover_url": "https://is4-ssl.mzstatic.com/image/thumb/Purple114/v4/db/81/1f/db811faa-93ca-a617-6003-5e28885842ea/AppIcon-1x_U007emarketing-0-7-0-0-85-220.png/1024x1024bb.png",
       "game_url": "https://bigpicture.playtab.fun/game/12-mini-battles/"
+    },
+    {
+      "title": "Neverball",
+      "platform": "PC / Web",
+      "category": "Arcade / Habilidade",
+      "description": "Clássico jogo de habilidade open-source: incline o piso para guiar a bola, coletar moedas e alcançar a saída. Player oficial para navegador, com suporte a celular e tela cheia. Licença GPL-2.0 ou posterior.",
+      "cover_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neverball_-_2.jpg",
+      "game_url": "https://play.neverball.org/"
+    },
+    {
+      "title": "OpenGlad (Gladiator)",
+      "platform": "PC / Web",
+      "category": "RPG de ação / Arcade",
+      "description": "RPG de ação clássico inspirado no Gladiator dos anos 1990, com campanhas e multiplayer. Build WebAssembly oficial para navegador. Código aberto sob GPL-2.0.",
+      "cover_url": "https://s.uvlist.net/l/y2009/02/56769.jpg",
+      "game_url": "https://openglad.pages.dev/"
     }
   ]
 }
