@@ -1,4 +1,4 @@
-name = "keu-games-api"
+name = "keu-games"
 main = "worker/index.ts"
 compatibility_date = "2025-01-01"
 
@@ -9,3 +9,10 @@ database_id = "ec377916-8340-49d2-bb06-254de7a56de4"
 
 [vars]
 ALLOWED_ORIGIN = "*"
+
+[previews.vars]
+ALLOWED_ORIGIN = "*"
+
+[[previews.d1_databases]]
+binding = "DB"
+database_id = "ec377916-8340-49d2-bb06-254de7a56de4"

@@ -1,0 +1,53 @@
+{
+  "source_note": "Catálogo inicial curado a partir dos diretórios Ported2Browser e PlayTab. Os links abrem as páginas de origem, onde cada provedor informa como iniciar o jogo. Capas são links externos de referência.",
+  "games": [
+    {
+      "title": "Canis Canem Edit",
+      "platform": "PS2",
+      "category": "Ação / Aventura",
+      "description": "Port de navegador listado no Ported2Browser. Confira compatibilidade e controles na página de origem.",
+      "cover_url": "https://static.wixstatic.com/media/44d89c_c0976d2d918642b4a1c65e94b1e7371f~mv2.webp/v1/fill/w_480%2Ch_480%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/44d89c_c0976d2d918642b4a1c65e94b1e7371f~mv2.webp",
+      "game_url": "https://ported2browser.app/game/canis-canem-edit/"
+    },
+    {
+      "title": "Need for Speed: Underground",
+      "platform": "PC",
+      "category": "Corrida",
+      "description": "Port de navegador para PC listado no Ported2Browser; suporta teclado, gamepad e controles na tela conforme a página de origem.",
+      "cover_url": "https://i5.walmartimages.com/seo/Electronic-Arts-Need-for-Speed-Underground-PlayStation-2-Video-Game_984642a2-6da5-48fc-b900-49c54df0c92c.f4a2e544d2645f00f5cc18134c5745da.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
+      "game_url": "https://ported2browser.app/game/need-for-speed-underground/"
+    },
+    {
+      "title": "Castlevania: Symphony of the Night",
+      "platform": "PS1",
+      "category": "Ação / RPG",
+      "description": "Versão de navegador listada no Ported2Browser. A página de origem descreve controles por teclado.",
+      "cover_url": "https://www.audeze.com/cdn/shop/articles/castlevania_symphone_of_night_2795x.jpg?v=1674103810",
+      "game_url": "https://ported2browser.app/game/castlevania-symphony-of-the-night/"
+    },
+    {
+      "title": "Counter-Strike 1.6",
+      "platform": "PC",
+      "category": "FPS",
+      "description": "O diretório lista opções de navegador, incluindo uma versão comunitária e WebXash; confira os requisitos na origem.",
+      "cover_url": "https://3.bp.blogspot.com/-gLfeFVlYcc0/V0WSgLR5lQI/AAAAAAAACGk/rxPaSokkEmUS_x_6TPFbfR5PJF72ZmLDgCLcB/s1600/Counter-Strike-1.6-pc.jpg",
+      "game_url": "https://ported2browser.app/game/counter-strike-1-6/"
+    },
+    {
+      "title": "Pro Evolution Soccer 6",
+      "platform": "PSP",
+      "category": "Esportes / Futebol",
+      "description": "Port de navegador para PSP listado no Ported2Browser.",
+      "cover_url": "https://eskimas.lt/65227-large_default/psp-pro-evolution-soccer-6-zaidimas.jpg",
+      "game_url": "https://ported2browser.app/game/pro-evolution-soccer-6/"
+    },
+    {
+      "title": "12 MiniBattles",
+      "platform": "Web",
+      "category": "Arcade / Multiplayer",
+      "description": "Jogo de minijogos para dois jogadores listado no PlayTab Big Picture.",
+      "cover_url": "https://is4-ssl.mzstatic.com/image/thumb/Purple114/v4/db/81/1f/db811faa-93ca-a617-6003-5e28885842ea/AppIcon-1x_U007emarketing-0-7-0-0-85-220.png/1024x1024bb.png",
+      "game_url": "https://bigpicture.playtab.fun/game/12-mini-battles/"
+    }
+  ]
+}
