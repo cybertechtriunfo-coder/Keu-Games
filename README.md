@@ -2,19 +2,31 @@
 
 Plataforma de jogos retrô e modernos direto no navegador.
 
-## Objetivo
-
-Biblioteca de jogos organizada por plataformas e consoles, com pesquisa, favoritos, capas, descrições e painel administrativo privado.
-
-## Regras do projeto
-
-- Projeto independente de KeuMusic e Keu-Game-Boy.
+## Recursos incluídos
 - Interface responsiva para celular e computador.
-- O administrador cadastra jogos, capas por URL, descrições, plataformas, categorias e links.
-- Usuários navegam pela biblioteca e abrem jogos quando o site de origem permite incorporação; caso contrário, o jogo abre em nova página.
-- Não incluir ROMs, BIOS ou jogos sem autorização.
-- Hospedagem planejada: Cloudflare Pages, Workers e D1.
+- Biblioteca com pesquisa, filtro por plataforma e favoritos.
+- Cartões de jogos com capa, descrição, categoria e destaque.
+- Detalhes do jogo e abertura do link de origem.
+- Painel administrativo privado para cadastrar, editar e excluir jogos.
+- API Cloudflare Worker e estrutura de banco D1.
 
-## Status
+## Segurança
+A senha administrativa e o segredo de sessão são secrets do Worker. Não coloque credenciais no frontend nem no repositório.
 
-Estrutura inicial do repositório. Ainda não publicado.
+## Configuração Cloudflare
+1. Crie um banco D1 chamado `keu-games`.
+2. Execute `database/schema.sql` no banco.
+3. Atualize `database_id` em `wrangler.toml`.
+4. Configure os secrets `ADMIN_PASSWORD` e `SESSION_SECRET` no Worker.
+5. Configure `VITE_API_URL` com a URL da API antes de compilar o frontend.
+6. Publique o Worker e depois o diretório `dist` no Cloudflare Pages.
+
+## Desenvolvimento
+```bash
+npm install
+npm run dev
+```
+
+O projeto não contém ROMs, BIOS nem arquivos de jogos. Cadastre somente links que você tenha autorização para disponibilizar. Alguns sites bloqueiam incorporação e precisarão abrir externamente.
+
+Keu-Games é independente dos projetos KeuMusic e Keu-Game-Boy.
