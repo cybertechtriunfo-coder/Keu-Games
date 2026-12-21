@@ -21,6 +21,7 @@ export default function App() {
   const [loginError, setLoginError] = useState("");
   const [form, setForm] = useState({ title:"", platform:"PlayStation", category:"Geral", description:"", cover_url:"", game_url:"", featured:false });
   const [saving, setSaving] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   async function loadGames() {
     try {
@@ -49,13 +50,26 @@ export default function App() {
   async function saveGame(e: React.FormEvent) {
     e.preventDefault(); setSaving(true);
     try {
-      const res = await fetch(`${API}/api/admin/games`, { method:"POST", headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`}, body:JSON.stringify(form) });
+      const res = await fetch(`${API}/api/admin/games${editingId ? "/" + editingId : ""}`, { method:editingId ? "PUT" : "POST", headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`}, body:JSON.stringify(form) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erro ao salvar.");
       setForm({title:"",platform:"PlayStation",category:"Geral",description:"",cover_url:"",game_url:"",featured:false});
+      setEditingId(null);
       await loadGames();
     } catch (err) { alert(err instanceof Error ? err.message : "Erro ao salvar jogo."); }
     finally { setSaving(false); }
+  }
+
+  function editGame(game: Game) {
+    setEditingId(game.id);
+    setForm({title:game.title,platform:game.platform,category:game.category || "Geral",description:game.description || "",cover_url:game.cover_url || "",game_url:game.game_url,featured:Boolean(game.featured)});
+  }
+  async function deleteGame(id: string) {
+    if (!confirm("Excluir este jogo da biblioteca?")) return;
+    const res = await fetch(`${API}/api/admin/games/${id}`, {method:"DELETE",headers:{Authorization:`Bearer ${token}`}});
+    if (!res.ok) { alert("Não foi possível excluir o jogo."); return; }
+    if (editingId === id) { setEditingId(null); setForm({title:"",platform:"PlayStation",category:"Geral",description:"",cover_url:"",game_url:"",featured:false}); }
+    await loadGames();
   }
 
   return <div className="app-shell">
@@ -85,6 +99,6 @@ export default function App() {
 
     {selected && <div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="detail-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)}><X/></button>{selected.cover_url && <img className="detail-cover" src={selected.cover_url} alt=""/>}<div className="detail-content"><span className="eyebrow">{selected.platform} · {selected.category}</span><h2>{selected.title}</h2><p>{selected.description || "Prepare-se para jogar."}</p><a className="primary-button" href={selected.game_url} target="_blank" rel="noreferrer"><Play size={17} fill="currentColor"/> Abrir jogo <ExternalLink size={15}/></a><small>O jogo será aberto no site de origem. Alguns sites não permitem reprodução incorporada.</small></div></div></div>}
 
-    {adminOpen && <div className="modal-backdrop" onClick={()=>setAdminOpen(false)}><div className="admin-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setAdminOpen(false)}><X/></button><div className="eyebrow">ÁREA RESTRITA</div><h2>Painel do administrador</h2>{!token ? <form onSubmit={login} className="admin-form"><label>Senha de administrador<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label>{loginError && <p className="form-error">{loginError}</p>}<button className="primary-button"><LogIn size={17}/> Entrar</button></form> : <><div className="admin-top"><p>Gerencie os jogos da biblioteca.</p><button className="text-button" onClick={()=>setToken("")}><LogOut size={15}/> Sair</button></div><form onSubmit={saveGame} className="admin-form"><label>Nome do jogo<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required/></label><div className="form-row"><label>Plataforma<select value={form.platform} onChange={e=>setForm({...form,platform:e.target.value})}>{platforms.filter(p=>p!=="Todos").map(p=><option key={p}>{p}</option>)}</select></label><label>Categoria<input value={form.category} onChange={e=>setForm({...form,category:e.target.value})}/></label></div><label>Link da capa (URL)<input type="url" value={form.cover_url} onChange={e=>setForm({...form,cover_url:e.target.value})} placeholder="https://..."/></label><label>Link do jogo<input type="url" value={form.game_url} onChange={e=>setForm({...form,game_url:e.target.value})} placeholder="https://..." required/></label><label>Descrição<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label><label className="check-label"><input type="checkbox" checked={form.featured} onChange={e=>setForm({...form,featured:e.target.checked})}/> Marcar como destaque</label><button className="primary-button" disabled={saving}><Plus size={17}/> {saving ? "Salvando..." : "Adicionar jogo"}</button></form></>}</div></div>}
+    {adminOpen && <div className="modal-backdrop" onClick={()=>setAdminOpen(false)}><div className="admin-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setAdminOpen(false)}><X/></button><div className="eyebrow">ÁREA RESTRITA</div><h2>Painel do administrador</h2>{!token ? <form onSubmit={login} className="admin-form"><label>Senha de administrador<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label>{loginError && <p className="form-error">{loginError}</p>}<button className="primary-button"><LogIn size={17}/> Entrar</button></form> : <><div className="admin-top"><p>Gerencie os jogos da biblioteca.</p><button className="text-button" onClick={()=>setToken("")}><LogOut size={15}/> Sair</button></div><form onSubmit={saveGame} className="admin-form"><label>Nome do jogo<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required/></label><div className="form-row"><label>Plataforma<select value={form.platform} onChange={e=>setForm({...form,platform:e.target.value})}>{platforms.filter(p=>p!=="Todos").map(p=><option key={p}>{p}</option>)}</select></label><label>Categoria<input value={form.category} onChange={e=>setForm({...form,category:e.target.value})}/></label></div><label>Link da capa (URL)<input type="url" value={form.cover_url} onChange={e=>setForm({...form,cover_url:e.target.value})} placeholder="https://..."/></label><label>Link do jogo<input type="url" value={form.game_url} onChange={e=>setForm({...form,game_url:e.target.value})} placeholder="https://..." required/></label><label>Descrição<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label><label className="check-label"><input type="checkbox" checked={form.featured} onChange={e=>setForm({...form,featured:e.target.checked})}/> Marcar como destaque</label><button className="primary-button" disabled={saving}><Plus size={17}/> {saving ? "Salvando..." : editingId ? "Salvar alterações" : "Adicionar jogo"}</button>{editingId && <button type="button" className="text-button" onClick={()=>{setEditingId(null);setForm({title:"",platform:"PlayStation",category:"Geral",description:"",cover_url:"",game_url:"",featured:false});}}>Cancelar edição</button>}</form><div className="admin-games"><h3>Jogos cadastrados ({games.length})</h3>{games.map(game=><div className="admin-game-row" key={game.id}><span>{game.title}<small>{game.platform}</small></span><button type="button" className="text-button" onClick={()=>editGame(game)}>Editar</button><button type="button" className="danger-button" onClick={()=>deleteGame(game.id)}>Excluir</button></div>)}</div></>}</div></div>}
   </div>;
 }
