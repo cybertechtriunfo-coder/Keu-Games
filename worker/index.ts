@@ -91,6 +91,44 @@ export default {
       if (!url.pathname.startsWith("/api/admin/")) return json({ error: "Rota não encontrada." }, 404, env);
       if (!await authorized(request, env)) return json({ error: "Acesso não autorizado." }, 401, env);
 
+      if (url.pathname === "/api/admin/games/bulk" && request.method === "POST") {
+        const body = await request.json() as { games?: GameInput[] };
+        if (!Array.isArray(body.games) || body.games.length === 0 || body.games.length > 100) {
+          return json({ error: "Envie uma lista com 1 a 100 jogos." }, 400, env);
+        }
+
+        const normalized: GameInput[] = [];
+        const seen = new Set<string>();
+        for (const game of body.games) {
+          if (!game.title?.trim() || !game.platform?.trim() || !validUrl(game.game_url)) {
+            return json({ error: "Cada jogo precisa de título, plataforma e link http(s) válido." }, 400, env);
+          }
+          if (game.cover_url && !validUrl(game.cover_url)) {
+            return json({ error: "O link da capa precisa ser uma URL http(s) válida." }, 400, env);
+          }
+          const key = game.title.trim().toLocaleLowerCase() + "::" + game.platform.trim().toLocaleLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          normalized.push({ ...game, title: game.title.trim(), platform: game.platform.trim() });
+        }
+
+        const existing = await env.DB.prepare("SELECT title, platform FROM games").all<{title:string;platform:string}>();
+        const existingKeys = new Set((existing.results || []).map(g =>
+          g.title.trim().toLocaleLowerCase() + "::" + g.platform.trim().toLocaleLowerCase()
+        ));
+        const pending = normalized.filter(g =>
+          !existingKeys.has(g.title.toLocaleLowerCase() + "::" + g.platform.toLocaleLowerCase())
+        );
+        if (pending.length) {
+          const statements = pending.map(game => env.DB.prepare(
+            "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured) VALUES (?,?,?,?,?,?,?,?)"
+          ).bind(crypto.randomUUID(), game.title, game.platform, game.category || "Geral",
+            game.description || "", game.cover_url || "", game.game_url, game.featured ? 1 : 0));
+          await env.DB.batch(statements);
+        }
+        return json({ ok: true, inserted: pending.length, skipped: normalized.length - pending.length }, 201, env);
+      }
+
       if (url.pathname === "/api/admin/games" && request.method === "POST") {
         const game = await request.json() as GameInput;
         if (!game.title?.trim() || !game.platform?.trim() || !validUrl(game.game_url)) {
