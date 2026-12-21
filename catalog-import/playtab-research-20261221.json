@@ -1,0 +1,37 @@
+{
+  "source": "PlayTab Big Picture catalog",
+  "checked_at": "2026-12-21",
+  "note": "Research queue only. Entries marked pending are not approved for D1 import; their direct launch destination and cover image still need verification.",
+  "candidates": [
+    {
+      "title": "Need for Speed: Most Wanted Online",
+      "platform": "PC",
+      "category": "Corrida / Multijogador online",
+      "description": "Modificação multiplayer feita por fãs para Need for Speed: Most Wanted (2005); PlayTab indica execução no navegador.",
+      "catalog_url": "https://bigpicture.playtab.fun/pt/game/need-for-speed-most-wanted-online",
+      "game_url": null,
+      "cover_url": null,
+      "status": "pending_direct_launch_and_cover"
+    },
+    {
+      "title": "Super Mario 64 Multiplayer",
+      "platform": "Nintendo 64",
+      "category": "Plataforma / Aventura / Multijogador online",
+      "description": "Versão multiplayer de Super Mario 64; PlayTab informa que abre fora do player.",
+      "catalog_url": "https://bigpicture.playtab.fun/pt/game/super-mario-64-multiplayer",
+      "game_url": null,
+      "cover_url": null,
+      "status": "pending_direct_launch_and_cover"
+    },
+    {
+      "title": "Vice City Online",
+      "platform": "PC",
+      "category": "Ação / Mundo aberto / Multijogador online",
+      "description": "PlayTab descreve como jogo que roda diretamente no navegador; destino de execução ainda não foi extraído.",
+      "catalog_url": "https://bigpicture.playtab.fun/pt/game/vice-city-online",
+      "game_url": null,
+      "cover_url": null,
+      "status": "pending_direct_launch_and_cover"
+    }
+  ]
+}
