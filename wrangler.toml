@@ -5,7 +5,7 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "keu-games"
-database_id = "COLOQUE-O-ID-DO-D1-AQUI"
+database_id = "ec377916-8340-49d2-bb06-254de7a56de4"
 
 [vars]
 ALLOWED_ORIGIN = "*"
