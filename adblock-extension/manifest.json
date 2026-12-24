@@ -8,6 +8,7 @@
     "webRequest",
     "webRequestBlocking",
     "tabs",
+    "storage",
     "http://*/*",
     "https://*/*"
   ],
