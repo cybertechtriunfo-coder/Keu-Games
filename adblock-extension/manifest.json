@@ -1,20 +1,22 @@
 {
-  "manifest_version": 3,
+  "manifest_version": 2,
   "name": "KeuGames AdBlock",
   "version": "0.1.0",
-  "description": "Bloqueio de anúncios e rastreadores usando o mecanismo open source Ghostery Adblocker.",
+  "description": "Bloqueio de anúncios e rastreadores usando Ghostery Adblocker.",
   "permissions": [
-    "storage",
-    "webRequest"
-  ],
-  "host_permissions": [
-    "<all_urls>"
+    "webNavigation",
+    "webRequest",
+    "webRequestBlocking",
+    "tabs",
+    "http://*/*",
+    "https://*/*"
   ],
   "background": {
-    "service_worker": "background.js",
-    "type": "module"
+    "scripts": [
+      "background.js"
+    ]
   },
-  "action": {
+  "browser_action": {
     "default_title": "KeuGames AdBlock"
   }
 }
