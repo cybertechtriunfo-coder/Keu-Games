@@ -4,9 +4,9 @@ Extensão experimental baseada no projeto open source [Ghostery Adblocker](https
 
 ## Por que é uma extensão?
 
-O KeuGames é um site. Por segurança do navegador, uma página não pode interceptar todas as requisições feitas por um iframe de outro domínio. Isso exige permissão de extensão do navegador ou um navegador próprio. Um iframe/proxy simples não reproduz o bloqueio de rede do Brave.
+O KeuGames é um site. Por segurança, uma página não pode interceptar todas as requisições feitas por um iframe de outro domínio. Isso exige uma extensão do navegador ou um navegador próprio. Um iframe/proxy simples não reproduz o bloqueio de rede do Brave.
 
-Esta extensão instala o mecanismo de filtragem no navegador e pode bloquear anúncios e rastreadores nas páginas dos jogos abertas pelo KeuGames, dentro das APIs permitidas pelo navegador.
+Esta versão usa as APIs de bloqueio de requisições de WebExtension (Manifest V2), por isso o alvo inicial é **Firefox e navegadores que ainda suportem Manifest V2 e `webRequestBlocking`**. Não é compatível com Chrome moderno que removeu o bloqueio MV2. O suporte no Firefox para Android depende da instalação da extensão nesse navegador.
 
 ## Compilar
 
@@ -16,16 +16,17 @@ Requer Node.js 20+.
 cd adblock-extension
 npm install
 npm run build
+cp manifest.json dist/manifest.json
 ```
 
-O bundle será gerado em `dist/background.js`. Copie `manifest.json` para `dist/manifest.json` antes de carregar a pasta como extensão não empacotada em um navegador compatível.
+Depois carregue a pasta `dist` como extensão temporária/não empacotada em um navegador compatível. O bundle fica em `dist/background.js`.
 
 ## Limitações importantes
 
-- Compatibilidade varia entre Chrome, Firefox, Android e versões do navegador; Manifest V3 restringe algumas formas de bloqueio de rede.
-- Não promete remover 100% dos anúncios. Anúncios servidos pelo mesmo domínio do jogo, anúncios dentro do vídeo/jogo e conteúdo integrado podem não ser bloqueados.
-- Alguns jogos podem depender de domínios ou scripts que filtros bloqueiam; nesse caso, desative a extensão para aquele teste.
-- A extensão não modifica, copia ou hospeda os jogos; ela filtra requisições no navegador do visitante.
+- Não promete remover 100% dos anúncios. Anúncios servidos pelo próprio domínio do jogo, anúncios dentro do vídeo/jogo e conteúdo integrado podem continuar aparecendo.
+- Esta primeira versão bloqueia requisições de rede; ainda não inclui os filtros cosméticos/scripts de conteúdo do Ghostery.
+- Alguns jogos podem depender de domínios ou scripts que os filtros bloqueiam; desative a extensão para testar quando um jogo parar de carregar.
+- A extensão não modifica, copia ou hospeda os jogos; filtra requisições no navegador do visitante.
 
 ## Projeto de origem
 
