@@ -13,6 +13,7 @@ type GameInput = {
   cover_url?: string;
   game_url: string;
   featured?: boolean;
+  adblock_enabled?: boolean;
 };
 
 const headers = (env: Env) => ({
@@ -121,9 +122,9 @@ export default {
         );
         if (pending.length) {
           const statements = pending.map(game => env.DB.prepare(
-            "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured) VALUES (?,?,?,?,?,?,?,?)"
+            "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured,adblock_enabled) VALUES (?,?,?,?,?,?,?,?,?)"
           ).bind(crypto.randomUUID(), game.title, game.platform, game.category || "Geral",
-            game.description || "", game.cover_url || "", game.game_url, game.featured ? 1 : 0));
+            game.description || "", game.cover_url || "", game.game_url, game.featured ? 1 : 0, game.adblock_enabled ? 1 : 0));
           await env.DB.batch(statements);
         }
         return json({ ok: true, inserted: pending.length, skipped: normalized.length - pending.length }, 201, env);
@@ -136,9 +137,9 @@ export default {
         }
         const id = crypto.randomUUID();
         await env.DB.prepare(
-          "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured) VALUES (?,?,?,?,?,?,?,?)"
+          "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured,adblock_enabled) VALUES (?,?,?,?,?,?,?,?,?)"
         ).bind(id, game.title.trim(), game.platform.trim(), game.category || "Geral", game.description || "",
-          game.cover_url || "", game.game_url, game.featured ? 1 : 0).run();
+          game.cover_url || "", game.game_url, game.featured ? 1 : 0, game.adblock_enabled ? 1 : 0).run();
         return json({ id, ok: true }, 201, env);
       }
 
@@ -149,9 +150,9 @@ export default {
           return json({ error: "Dados inválidos. Confira título, plataforma e link." }, 400, env);
         }
         await env.DB.prepare(
-          "UPDATE games SET title=?,platform=?,category=?,description=?,cover_url=?,game_url=?,featured=?,updated_at=CURRENT_TIMESTAMP WHERE id=?"
+          "UPDATE games SET title=?,platform=?,category=?,description=?,cover_url=?,game_url=?,featured=?,adblock_enabled=?,updated_at=CURRENT_TIMESTAMP WHERE id=?"
         ).bind(game.title.trim(), game.platform.trim(), game.category || "Geral", game.description || "",
-          game.cover_url || "", game.game_url, game.featured ? 1 : 0, match[1]).run();
+          game.cover_url || "", game.game_url, game.featured ? 1 : 0, game.adblock_enabled ? 1 : 0, match[1]).run();
         return json({ ok: true }, 200, env);
       }
       if (match && request.method === "DELETE") {
