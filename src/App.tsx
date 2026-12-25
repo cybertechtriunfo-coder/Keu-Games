@@ -99,7 +99,7 @@ export default function App() {
     if (!confirm("Excluir este jogo da biblioteca?")) return;
     const res = await fetch(`${API}/api/admin/games/${id}`, {method:"DELETE",headers:{Authorization:`Bearer ${token}`}});
     if (!res.ok) { alert("Não foi possível excluir o jogo."); return; }
-    if (editingId === id) { setEditingId(null); setForm({title:"",platform:"PlayStation",category:"Geral",description:"",cover_url:"",game_url:"",featured:false}); }
+    if (editingId === id) { setEditingId(null); setForm({title:"",platform:"PlayStation",category:"Geral",description:"",cover_url:"",game_url:"",featured:false,adblock_enabled:false}); }
     await loadGames();
   }
 
