@@ -6,9 +6,15 @@
     <meta name="theme-color" content="#080d1b" />
     <meta name="description" content="Keu-Games: jogos retrô e modernos direto no navegador." />
     <title>Keu-Games — Sua biblioteca de jogos</title>
+    <style>
+      html,body{margin:0;min-height:100%;background:#080d1b;color:#edf4ff;font-family:Arial,sans-serif}
+      #boot-status{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}
+      #boot-status strong{font-size:22px;color:#36d9ff}
+      #boot-status span{margin-top:10px;color:#aab8ce;font-size:14px}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="boot-status" role="status" aria-live="polite"><div><strong>KEUGAMES</strong><span>Carregando sua biblioteca de jogos…</span></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
