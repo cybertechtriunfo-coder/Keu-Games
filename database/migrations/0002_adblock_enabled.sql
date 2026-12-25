@@ -1,0 +1,1 @@
+ALTER TABLE games ADD COLUMN adblock_enabled INTEGER NOT NULL DEFAULT 0;
