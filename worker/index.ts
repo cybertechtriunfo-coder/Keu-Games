@@ -137,7 +137,7 @@ export default {
         }
         const id = crypto.randomUUID();
         await env.DB.prepare(
-          "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured) VALUES (?,?,?,?,?,?,?,?)"
+          "INSERT INTO games (id,title,platform,category,description,cover_url,game_url,featured,adblock_enabled) VALUES (?,?,?,?,?,?,?,?,?)"
         ).bind(id, game.title.trim(), game.platform.trim(), game.category || "Geral", game.description || "",
           game.cover_url || "", game.game_url, game.featured ? 1 : 0, game.adblock_enabled ? 1 : 0).run();
         return json({ id, ok: true }, 201, env);
